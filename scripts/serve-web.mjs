@@ -821,7 +821,7 @@ function sendAndroidOembedJson(req, res, manifest) {
 
 const GH_RELEASES_URL =
   process.env.RUSTUDIO_RELEASES_API ||
-  "https://api.github.com/repos/rustudio-org/rustudio/releases?per_page=10";
+  "https://api.github.com/repos/unlockvoicechatv5-blip/MStudio/releases?per_page=10";
 const GH_CACHE_TTL_MS = 5 * 60 * 1000;
 let ghReleasesCache = { fetchedAt: 0, releases: [], inflight: null };
 
@@ -848,7 +848,7 @@ async function fetchSha256Sums(url) {
   if (!url) return map;
   try {
     const resp = await fetch(url, {
-      headers: { "User-Agent": "rustudio-web/1.0" },
+      headers: { "User-Agent": "mstudio-web/1.0" },
       signal: AbortSignal.timeout(3500),
     });
     if (!resp.ok) return map;
@@ -868,7 +868,7 @@ async function refreshGithubReleases() {
       const resp = await fetch(GH_RELEASES_URL, {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "rustudio-web/1.0",
+          "User-Agent": "mstudio-web/1.0",
         },
         signal: AbortSignal.timeout(4000),
       });
@@ -906,7 +906,7 @@ async function refreshGithubReleases() {
           label: tag || `v${version}`,
           prerelease: Boolean(rel.prerelease),
           published_at: rel.published_at || "",
-          html_url: rel.html_url || "https://github.com/rustudio-org/rustudio/releases",
+          html_url: rel.html_url || "https://github.com/unlockvoicechatv5-blip/MStudio/releases",
           notes: summarizeReleaseNotes(rel.body),
           android,
           ios,
@@ -983,7 +983,7 @@ async function buildMobileCatalog() {
         version_code: manifest.version_code || null,
         prerelease: false,
         published_at: manifest.published_at || "",
-        html_url: "https://github.com/rustudio-org/rustudio/releases",
+        html_url: "https://github.com/unlockvoicechatv5-blip/MStudio/releases",
         notes: typeof manifest.notes === "string" ? manifest.notes : "",
         android: localApks,
         ios: null,
@@ -1020,9 +1020,9 @@ async function sendMobilePage(req, res) {
   const catalog = await buildMobileCatalog();
   const latest = catalog.releases[0];
   const verLabel = latest?.label || "Latest";
-  const title = `Rustudio Mobile — ${verLabel} Downloads (Android & iOS)`;
+  const title = `MStudio Mobile — ${verLabel} Downloads (Android & iOS)`;
   const description =
-    "Download official signed Rustudio builds for Android (64-bit, 32-bit, x86_64) and iOS / iPadOS (.ipa).";
+    "Download official signed MStudio builds for Android (64-bit, 32-bit, x86_64) and iOS / iPadOS (.ipa).";
 
   let ogImage = `${origin}/rustudio-512.png`;
   let ogWidth = "512";
