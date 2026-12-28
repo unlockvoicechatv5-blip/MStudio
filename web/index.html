@@ -2210,14 +2210,14 @@
             '<p>This browser does not support required WebAssembly features (<code>exnref</code> / <code>simd128</code>).</p>' +
             '<p>Update to <strong>Chrome / Edge 137+</strong>, <strong>Firefox 131+</strong>, or <strong>Safari 18.4+</strong> — or use the native desktop app.</p>';
           let actionsHtml =
-            '<a class="error-btn" href="https://rustudio.org" target="_blank" rel="noopener">Download Desktop App</a>' +
+            '<a class="error-btn" href="https://github.com/unlockvoicechatv5-blip/MStudio/releases" target="_blank" rel="noopener">MStudio Downloads</a>' +
             '<a class="error-btn secondary" href="#" id="rsw_reload_btn">Reload</a>';
 
           if (isIos) {
-            heading = "Update iOS to use Rustudio Web";
+            heading = "Update iOS to use MStudio Web";
             bodyHtml =
-              '<p>Rustudio Web requires <strong>iOS / iPadOS 18.4 or newer</strong> (all browsers on iPhone &amp; iPad use the system Safari engine).</p>' +
-              '<p>Update in <strong>Settings → General → Software Update</strong>, or install the native Rustudio iOS app (supports <strong>iOS 15+</strong>).</p>';
+              '<p>MStudio Web requires <strong>iOS / iPadOS 18.4 or newer</strong> (all browsers on iPhone &amp; iPad use the system Safari engine).</p>' +
+              '<p>Update in <strong>Settings → General → Software Update</strong>, or install the native MStudio iOS app (supports <strong>iOS 15+</strong>).</p>';
             actionsHtml =
               '<a class="error-btn" href="/mobile">Download Native iOS App (iOS 15+)</a>' +
               '<a class="error-btn secondary" href="#" id="rsw_reload_btn">Reload</a>';
@@ -2594,7 +2594,7 @@
         const msg = err && (err.message || String(err)) || "Unknown error";
         overlay.innerHTML =
           '<div class="error-box">' +
-            '<h2>Failed to load Rustudio Web</h2>' +
+            '<h2>Failed to load MStudio Web</h2>' +
             '<p>The WebAssembly download was interrupted or failed. Check your connection and try again.</p>' +
             '<pre></pre>' +
             '<div class="error-actions">' +
@@ -2665,13 +2665,13 @@
         ];
         const heading = opts.timedOut
           ? "Graphics initialization timed out"
-          : "Failed to initialize Rustudio Web";
+          : "Failed to initialize MStudio Web";
         const bodyHtml = opts.timedOut
-          ? "<p>Rustudio Web finished downloading, but the browser did not finish initializing WebGPU / WebGL2.</p>" +
+          ? "<p>MStudio Web finished downloading, but the browser did not finish initializing WebGPU / WebGL2.</p>" +
             (isIos
               ? "<p>On iOS / iPadOS, try <strong>Reload with WebGL2</strong> or use the native Rustudio iOS app.</p>"
               : "<p>Try <strong>Reload with WebGL2</strong>, or check your browser's hardware acceleration settings.</p>")
-          : "<p>Rustudio Web encountered an error while initializing graphics.</p>";
+          : "<p>MStudio Web encountered an error while initializing graphics.</p>";
         const webglUrl = buildWebGlReloadUrl();
         const actionsHtml =
           `<a class="error-btn" href="${webglUrl}">Reload with WebGL2</a>` +
@@ -2710,7 +2710,7 @@
           bootWatchdogTimer = 0;
           const overlay = document.getElementById("loading_overlay");
           if (overlay && !overlay.querySelector(".error-box")) {
-            console.error(`Rustudio Web init watchdog fired after ${ms}ms`);
+            console.error(`MStudio Web init watchdog fired after ${ms}ms`);
             showBootInitError(
               `Timed out after ${Math.round(ms / 1000)}s waiting for graphics startup.`,
               { timedOut: true }
@@ -3510,7 +3510,7 @@
       const sep = base.includes("?") ? "&" : "?";
       return `${base}${sep}host=${encodeURIComponent(String(host))}&port=${encodeURIComponent(String(port))}`;
     };
-    // Persistent IndexedDB blob store for Rustudio Web plugins (local .lua/.rbxm/.rbxmx
+    // Persistent IndexedDB blob store for MStudio Web plugins (local .lua/.rbxm/.rbxmx
     // uploads and downloaded Creator Store .rbxm files). Preloads immediately on page
     // startup so WASM hydrates its virtual plugin store with zero async wait on reads.
     (() => {
@@ -3835,7 +3835,7 @@
   <canvas id="rustudio_canvas"></canvas>
   <div id="loading_overlay">
     <div class="spinner"></div>
-    <div><strong>Loading Rustudio Web…</strong></div>
+    <div><strong>Loading MStudio Web…</strong></div>
     <div class="subtitle">Initializing WebAssembly &amp; WebGPU / WebGL2</div>
     <div class="progress-wrap" id="loading_progress_wrap">
       <div class="progress-track"><div class="progress-fill" id="loading_bar"></div></div>
