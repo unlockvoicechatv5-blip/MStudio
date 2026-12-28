@@ -16,7 +16,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// GitHub's latest release: never a draft or a pre-release, so a stable
 /// build is only ever offered stable releases.
-const FEED: &str = "https://api.github.com/repos/rustudio-org/rustudio/releases/latest";
+const FEED: &str = "https://api.github.com/repos/unlockvoicechatv5-blip/MStudio/releases/latest";
 /// Android early-release beta manifest hosted on web.rustudio.org.
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 const ANDROID_FEED: &str = "https://web.rustudio.org/android/latest.json";
@@ -228,7 +228,7 @@ impl Updater {
                         // Header: logo, title and subtitle, close.
                         let (title, subtitle) = match &stage {
                             Stage::Checking { .. } => ("Checking for updates…".to_string(), format!("Current version {ours}")),
-                            Stage::UpToDate(_) => ("You're up to date".to_string(), format!("Rustudio {ours} is the latest build.")),
+                            Stage::UpToDate(_) => ("You're up to date".to_string(), format!("MStudio {ours} is the latest build.")),
                             Stage::Available(r) => {
                                 let sub = if r.version_code > 0 && r.version == ours {
                                     format!("{ours} (build {})", r.version_code)
@@ -609,7 +609,7 @@ fn check() -> Result<Option<Release>, String> {
         let sums = assets.iter().find(|(n, _)| n == "SHA256SUMS").map(|(_, u)| u.clone());
         Ok(Some(Release {
             version: tag.trim_start_matches('v').to_string(),
-            page: feed["html_url"].as_str().unwrap_or("https://github.com/rustudio-org/rustudio/releases").to_string(),
+            page: feed["html_url"].as_str().unwrap_or("https://github.com/unlockvoicechatv5-blip/MStudio/releases").to_string(),
             version_code: 0,
             notes: None,
             asset,
