@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
+  <img src="assets/icons/rustudio-256.png" width="128" alt="MStudio icon">
 </p>
 
-<h1 align="center">rustudio</h1>
+<h1 align="center">MStudio</h1>
 
 <p align="center">
   <a href="https://web.rustudio.org"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
@@ -11,21 +11,21 @@
   <a href="https://ko-fi.com/beebit"><img src="https://img.shields.io/badge/Ko--fi-support%20rustudio-FF5E5B?logo=ko-fi&logoColor=white" alt="Support rustudio on Ko-fi"></a>
 </p>
 
-**A native Linux, Windows, macOS, Android, iOS & Web Roblox Studio, written in Rust.** Open, edit and save
-Roblox places, press Play and run them with real Luau, physics, characters
-and GUIs, without Wine.
+**MStudio is an independent, community-maintained game-creation editor built from the GPL-3.0 Rustudio codebase.** It aims to make creating, testing and managing Roblox experiences more approachable on phones as well as desktop devices.
 
-> **Official repository:** [github.com/rustudio-org/rustudio](https://github.com/rustudio-org/rustudio) is the only official source and release page for rustudio. Official mobile builds (Android & iOS) are also linked from [web.rustudio.org/mobile](https://web.rustudio.org/mobile), and the browser build runs at [web.rustudio.org](https://web.rustudio.org). Forks and redistributed builds must comply with the [GPL-3.0 license](LICENSE), preserve copyright attribution, and state any modifications.
+MStudio keeps upstream attribution and compatibility work visible while developing its own mobile-first creator tools. It is not an official Roblox product or the official Rustudio app.
 
-![Editing a place in rustudio](docs/images/editor.png)
+> **Upstream acknowledgement:** MStudio is derived from [Rustudio](https://github.com/rustudio-org/rustudio), licensed under GPL-3.0. Rustudio remains the official upstream project; MStudio is an unofficial fork. This repository must preserve upstream copyright and license notices and clearly identify its modifications. See [MSTUDIO_FEATURES.md](docs/MSTUDIO_FEATURES.md) for the MStudio-specific development roadmap.
 
-![Playing a test place in rustudio](docs/images/play-mode.png)
+![Editing a place in MStudio](docs/images/editor.png)
 
-![The rustudio home screen](docs/images/home.png)
+![Playing a test place in MStudio](docs/images/play-mode.png)
+
+![The MStudio home screen](docs/images/home.png)
 
 > This project is still early, so please please help!! Contributions are super welcome. Come hang out, ask for help or report bugs on the [Discord](https://discord.gg/pdVZpADpWr), or support development on [Ko-fi](https://ko-fi.com/beebit).
 
-## Features
+## Current editor capabilities
 
 - **Editor:** Explorer, Properties, Output, Asset Manager, move/scale/rotate
   tools, native 2D `ScreenGui` editing gizmos, Animation Editor (with Split
