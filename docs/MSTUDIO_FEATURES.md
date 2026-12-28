@@ -42,6 +42,15 @@ Build a mobile-first creator workstation that keeps the upstream editor and engi
 - **Planned:** Asset-license and source metadata shown before import.
 - **Planned:** Reusable MStudio templates that creators can export and share.
 
+
+### 7. Privacy-respecting owner activity alerts
+- **Planned:** Optional email notifications to the project owner's verified notification address when a user signs in to MStudio or starts a creator session.
+- **Planned:** Alerts show only the MStudio username/account display name, event type and timestamp. Never include passwords, session cookies, access tokens, private project contents or other secrets.
+- **Planned:** Clearly tell users on the sign-in screen and in the privacy notice that account activity events may trigger owner notifications.
+- **Planned:** Let the owner enable or disable alerts, choose notification categories and verify the destination email.
+- **Planned:** Send mail through a secure server-side provider; never embed Gmail credentials or SMTP passwords in the Android app or public repository.
+- **Planned:** Add rate limits, abuse protection and retention limits. Do not silently collect device identifiers or precise location.
+
 ## Delivery stages
 
 | Stage | Goal | Exit criteria |
