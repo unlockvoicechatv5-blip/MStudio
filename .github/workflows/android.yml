@@ -16,7 +16,7 @@ on:
           - universal
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   # The same as in ci.yml: they are part of the cache key.
@@ -73,7 +73,7 @@ jobs:
 
       - name: Verify APK contents
         run: |
-          APK=$(ls target/android/rustudio-*-${{ inputs.abi }}.apk | head -n 1)
+          APK=$(ls target/android/MStudio-*-${{ inputs.abi }}.apk | head -n 1)
           test -f "$APK"
           unzip -l "$APK" | grep -q 'classes.dex'
           unzip -l "$APK" | grep -q 'assets/resources/api-dump.json'
@@ -87,6 +87,18 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: rustudio-android-${{ inputs.abi }}
-          path: target/android/rustudio-*-${{ inputs.abi }}.apk
+          name: MStudio-android-${{ inputs.abi }}
+          path: target/android/MStudio-*-${{ inputs.abi }}.apk
           retention-days: 14
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find target/android -maxdepth 1 -type f -name 'MStudio-*-${{ inputs.abi }}.apk' -print -quit)
+          test -n "$APK"
+          VERSION=$(grep '^version = ' Cargo.toml | head -n 1 | cut -d '"' -f 2)
+          TAG="mst-v${VERSION}-${{ inputs.abi }}-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$APK#MStudio Android APK (${{ inputs.abi }})" \
+            --title "MStudio ${VERSION} Android (${{ inputs.abi }})" \
+            --notes "MStudio Android build for ${{ inputs.abi }}."
