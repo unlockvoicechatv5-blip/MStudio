@@ -1,9 +1,9 @@
-# Rustudio Web
+# MStudio Web
 
-Rustudio compiles to `wasm32-unknown-unknown` (WebGPU / WebGL2) and runs in desktop and mobile browsers, including iOS Safari and Android Chrome.
+MStudio compiles to `wasm32-unknown-unknown` (WebGPU / WebGL2) and runs in desktop and mobile browsers, including iOS Safari and Android Chrome.
 
-- **Hosted instance:** <https://web.rustudio.org>
-- **Self-hosted release:** download `rustudio-web.tar.gz` from [GitHub Releases](https://github.com/rustudio-org/rustudio/releases)
+- **MStudio hosted instance:** Not yet deployed. The old upstream Rustudio site is not an MStudio-owned site.
+- **Self-hosted release:** download `rustudio-web.tar.gz` from [GitHub Releases](https://github.com/unlockvoicechatv5-blip/MStudio/releases)
 
 ## Quick Start (Self-Hosting from Release)
 
@@ -53,14 +53,14 @@ offline use. Cloud saves, sign-in and Team Create require a connection.
 
 ## Sign-in Modes
 
-The Account popover adapts automatically based on where Rustudio Web is hosted:
+The Account popover adapts automatically based on where MStudio Web is hosted:
 
 | Environment | Sign-in behavior |
 | :--- | :--- |
 | **Local / LAN / Tailscale** (`serve-web.mjs` on same network) | `.ROBLOSECURITY` cookie **and** Quick Sign-in (`Sign in with your browser`). |
-| **Public hosted site** (e.g. `web.rustudio.org` with `/__rbx/` proxy) | `.ROBLOSECURITY` cookie sign-in (Roblox's Quick Sign-in enforces same-network IP matching and cannot be proxied remotely). |
+| **Public hosted site** (e.g. `your MStudio domain` with `/__rbx/` proxy) | `.ROBLOSECURITY` cookie sign-in (Roblox's Quick Sign-in enforces same-network IP matching and cannot be proxied remotely). |
 
-## Production Architecture (`web.rustudio.org`)
+## Production Architecture (`your MStudio domain`)
 
 - **Cloudflare Worker (`proxy/`):** Mounts `web.rustudio.org/__rbx/*`, `/__rbx_health`, and `/__diag` across Cloudflare's global edge with 24h edge caching for unauthenticated `*.rbxcdn.com` assets. Never logs or stores `.ROBLOSECURITY` cookies.
 - **Cloudflare R2 static Worker (`tools/web/r2-static-worker/`):** Mounts `web.rustudio.org/rustudio-web-*`, `/studio-*`, `/DataModelPatch.rbxm`, and `/rbx-assets/*` backed by R2 (`rustudio-web-static`) with edge caching and automatic origin fallback. Pre-compressed `.br`/`.gz` WASM/JS bundles and Studio packs fill Cloudflare PoPs directly from R2 instead of hitting `cloudflared` or the VPS, and previous hashed bundles stay available for open tabs.
