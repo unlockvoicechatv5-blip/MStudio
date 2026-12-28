@@ -1,6 +1,6 @@
 {
-  "name": "Rustudio",
-  "short_name": "Rustudio",
+  "name": "MStudio",
+  "short_name": "MStudio",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#191a1f",
