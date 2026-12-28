@@ -5,8 +5,8 @@
 <h1 align="center">MStudio</h1>
 
 <p align="center">
-  <a href="https://web.rustudio.org"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
-  <a href="https://web.rustudio.org/mobile"><img src="https://img.shields.io/badge/Mobile-Android%20%26%20iOS-3DDC84?logo=android&logoColor=white" alt="Download Rustudio for Android and iOS"></a>
+  <a href="https://github.com/unlockvoicechatv5-blip/MStudio"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
+  <a href="https://github.com/unlockvoicechatv5-blip/MStudio/releases"><img src="https://img.shields.io/badge/Mobile-Android%20%26%20iOS-3DDC84?logo=android&logoColor=white" alt="Download Rustudio for Android and iOS"></a>
   <a href="https://discord.gg/pdVZpADpWr"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Join the rustudio Discord"></a>
   <a href="https://ko-fi.com/beebit"><img src="https://img.shields.io/badge/Ko--fi-support%20rustudio-FF5E5B?logo=ko-fi&logoColor=white" alt="Support rustudio on Ko-fi"></a>
 </p>
@@ -88,7 +88,7 @@ MStudio keeps upstream attribution and compatibility work visible while developi
 ## Install
 
 Download the latest build from the
-[releases page](https://github.com/rustudio-org/rustudio/releases) (or
+[releases page](https://github.com/unlockvoicechatv5-blip/MStudio/releases) (or
 [web.rustudio.org/mobile](https://web.rustudio.org/mobile) for Android & iOS):
 
 - **Linux (x86_64 & ARM64):** extract the archive for your architecture and run `./install.sh`. It installs
@@ -123,8 +123,8 @@ You need Rust 1.95 or newer and a GPU with Vulkan or OpenGL (Metal on macOS).
 On Debian/Ubuntu, install `pkg-config`, `libasound2-dev`, and `libudev-dev`.
 
 ```sh
-git clone https://github.com/rustudio-org/rustudio
-cd rustudio
+git clone https://github.com/unlockvoicechatv5-blip/MStudio
+cd MStudio
 cargo build --release
 ./target/release/rustudio --demo # sample scene
 ./target/release/rustudio my_place.rbxl # open a place
