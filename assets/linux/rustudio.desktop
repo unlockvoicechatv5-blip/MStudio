@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=rustudio
-GenericName=Roblox Studio
-Comment=Edit and play Roblox places natively
+Name=MStudio
+GenericName=MStudio Game Editor
+Comment=Create, edit and play games with MStudio
 Exec=rustudio %f
 Icon=rustudio
 Terminal=false
